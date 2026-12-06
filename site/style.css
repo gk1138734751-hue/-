@@ -11,7 +11,6 @@ button {font:inherit;cursor:pointer}
 h1,h2,h3,p {margin:0}
 small {font-size:.75rem;letter-spacing:.14em;color:var(--muted)}
 .ambient {position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 60% 49%,#202020 0%,#090909 35%,#030303 70%)}
-.ambient canvas {width:100%;height:100%;display:block}
 .masthead {position:fixed;top:0;left:0;width:100%;z-index:3;padding:1.3rem var(--gutter);display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
 .masthead a,.hero-copy,.contact-inner {text-shadow:0 1px 12px #000,0 1px 3px #000}
 .masthead small {display:block}
@@ -194,7 +193,6 @@ body:not(:has(.orbit-menu.open)) .workspace.screen-panel {left:var(--gutter)}
 body {--dock:min(13.25rem,29svh);--top-strip:4px}
 body::after {content:"";position:fixed;z-index:10;inset:0 0 auto;height:var(--top-strip);background:#a1a4ab;pointer-events:none}
 .ambient {background:#030304}
-.ambient canvas {filter:brightness(.93) contrast(1.1)}
 .native-scene .source-scene {filter:none}
 .orbit-menu {width:var(--dock);height:calc(var(--dock)*2)}
 #orbit-links {border-radius:0 var(--dock) var(--dock) 0;padding: .85rem 1.5rem .85rem 1.15rem;gap:.32rem}
@@ -232,5 +230,5 @@ body::after {content:"";position:fixed;z-index:10;inset:0 0 auto;height:var(--to
 }
 
 @media(max-width:730px) {.wordmark h1 {font-size:clamp(1.03rem,4.2vw,1.55rem);letter-spacing:.2em}.wordmark p{gap:.45rem;font-size:.73rem}.wordmark small{font-size:.66rem} #orbit-links{padding-left:.7rem;padding-right:1rem} #orbit-links button{font-size:.86rem} #orbit-links small{font-size:.6rem} }
-/* The landing screen shows the falling particles without the mercury sculpture. */
-body:not(.panel-open) .ambient { visibility: hidden; }
+
+body:not(.native-scene) .hero-hint { visibility:hidden; }
