@@ -232,3 +232,17 @@ body::after {content:"";position:fixed;z-index:10;inset:0 0 auto;height:var(--to
 @media(max-width:730px) {.wordmark h1 {font-size:clamp(1.03rem,4.2vw,1.55rem);letter-spacing:.2em}.wordmark p{gap:.45rem;font-size:.73rem}.wordmark small{font-size:.66rem} #orbit-links{padding-left:.7rem;padding-right:1rem} #orbit-links button{font-size:.86rem} #orbit-links small{font-size:.6rem} }
 
 body:not(.native-scene) .hero-hint { visibility:hidden; }
+/* Larger semicircle and a more visible toggle, with space reserved beside it. */
+body {--dock:min(15.25rem,32svh)}
+#orbit-toggle {width:2.3rem;height:3.55rem;font-size:1.78rem}
+.orbit-menu.open #orbit-toggle {left:calc(var(--dock) - 1rem)}
+.subnav {left:calc(var(--dock) + 1.65rem)}
+.workspace.screen-panel {left:calc(var(--dock) + clamp(9.2rem,13vw + .55rem,12.55rem) + 1.85rem)}
+@media(max-width:930px){.workspace.screen-panel{left:calc(var(--dock) + clamp(7rem,14vw,9rem) + 2.05rem)}}
+@media(max-width:730px){
+ body {--dock:min(47vw,13.25rem,31svh)}
+ #orbit-toggle {width:2.05rem;height:3.2rem;font-size:1.55rem}
+ .subnav{width:min(43vw,12rem)}
+ .workspace.screen-panel,body:not(:has(.orbit-menu.open)) .workspace.screen-panel {left:2.25rem;right:.6rem}
+}
+@media(max-height:540px){body{--dock:min(11rem,34svh)}}
