@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI 视觉设计师个人作品集，包含空间设计、三维建模、摄影和视频作品。">
+<title>视觉作品集 | Visual Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="app.js"></script>
+<script defer src="motion.js"></script><script defer src="atmosphere.js"></script><script defer src="scene-details.js"></script>
+</head>
+<body>
+<svg class="lens-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="orbit-refraction" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".018 .029" numOctaves="2" seed="8" result="glass"/>
+    <feDisplacementMap in="SourceGraphic" in2="glass" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="1.4"/>
+  </filter>
+</svg>
+<div class="ambient" aria-hidden="true"><canvas id="prism"></canvas></div>
+<header class="masthead">
+  <div class="wordmark"><h1 lang="en">SPACE &amp; IMAGE</h1><p><span>// 空间与影像</span><small>视觉作品集</small></p></div>
+  <nav aria-label="快捷入口"><button type="button" data-panel="work">作品</button><button type="button" data-panel="contact">关于与联系</button></nav>
+</header>
+<canvas id="mosaic" aria-hidden="true"></canvas>
+<canvas id="atmosphere" aria-hidden="true"></canvas>
+<div class="orbit-menu" id="orbit">
+
+<button id="orbit-toggle" type="button" aria-label="展开作品分类" aria-expanded="false" aria-controls="orbit-links">▸</button>
+  <nav id="orbit-links" aria-label="作品分类" inert>
+    <button data-open="spaces">空间设计 <small>SPATIAL DESIGN</small></button>
+    <button data-open="models">三维建模 <small>3D MODELING</small></button>
+    <button data-open="video">视频 <small>VIDEO</small></button>
+    <button data-open="photo">摄影 <small>PHOTOGRAPHY</small></button>
+    <button type="button" data-panel="contact">关于 <small>ABOUT</small></button>
+  </nav>
+</div>
+<aside id="subnav" class="subnav" aria-label="当前分类的项目" hidden></aside>
+<main id="top">
+  <div class="landing" aria-hidden="true"></div>
+  <p class="hero-hint">拖动旋转 · 滚轮缩放</p>
+  <section class="workspace screen-panel" id="work" aria-label="作品展示" hidden>
+    <button type="button" class="panel-close" aria-label="关闭作品" data-close>×</button>
+    <div class="viewer">
+      <div id="stage" class="stage" aria-label="作品展示区"></div>
+      <div class="caption">
+        <button id="previous" type="button" aria-label="上一项">‹</button>
+        <div aria-live="polite"><p id="counter"></p><h3 id="item-title"></h3><p id="folder-title"></p></div>
+        <button id="next" type="button" aria-label="下一项">›</button>
+      </div>
+      <div id="thumbs" class="thumbs" aria-label="作品缩略图"></div>
+    </div>
+  </section>
+</main>
+<section id="contact" class="contact screen-panel" aria-labelledby="contact-title" hidden>
+  <button type="button" class="panel-close" aria-label="关闭联系面板" data-close>×</button>
+  <div class="contact-inner">
+    <p class="eyebrow">关于与联系 <span lang="en">ABOUT / CONTACT</span></p>
+    <h2 id="contact-title">一起聊聊下一个项目。</h2>
+    <button type="button" class="enter research-access" data-research>工作调研资料</button>
+    <div class="toolkit">
+      <h3>工具与工作方式 <small lang="en">TOOLKIT</small></h3>
+      <p>擅长搭建 AI 辅助设计工作流。将 AI 与三维软件结合用于模型制作，快速产出场景效果图与前期概念参考素材。熟练运用 Photoshop、CAD、SketchUp 和 Blender，贯通概念、建模与渲染流程。</p>
+      <p lang="en">I build AI-assisted design workflows that integrate AI with 3D modeling tools to create models, scene renderings, and early concept references. I work with Photoshop, CAD, SketchUp, and Blender.</p>
+    </div>
+    <a class="enter" href="mailto:1138734751@qq.com">名字：郭可　1138734751@qq.com</a>
+  </div>
+</section>
+</body>
+</html>
+
+
+
+
+
